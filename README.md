@@ -130,8 +130,15 @@ come from it, so an item, its icon and its key cannot drift apart.
 The tests of the window: `npm test` (the registry, with the rest),
 `npm run build && npm run test:e2e` (Chromium through playwright-core, with a
 mouse and by touch at 1024 × 768 and 820 × 1180, on a copy of SEL's demo
-project; the browser from `SELECT_CHROMIUM` or `START_VIEW_CHROMIUM`, else
-playwright's). The manual's screenshots: `node doc/screenshots.mjs doc/img` (Polish) and `node doc/screenshots.mjs doc/img/en` (English); it starts the server itself, with the example project in /tmp/select-demo; see its header.
+project; the browser found by View-Shell's `chromiumPath`, `src/view-shell/tools/chromium.mjs`:
+from `VIEW_CHROMIUM`, `SELECT_CHROMIUM` or `START_VIEW_CHROMIUM`, else playwright's own, else
+the newest installed in `~/.cache/ms-playwright`). The manual's screenshots: `node doc/screenshots.mjs doc/img` (Polish) and `node doc/screenshots.mjs doc/img/en` (English); it starts the server itself, with the example project in /tmp/select-demo; see its header.
+
+What the automatic tests do not see (a real KiCad, real touch, the packages on Linux and
+Windows, a CubeMX import) is in the manual test plan
+docs/testy-manualne.md (Polish): use cases in the order a person
+works, each marked for an agent (Playwright on Xvfb) or a person; the cases of the whole family
+are in `src/view-shell/docs/testy-manualne-wspolne.md`.
 
 ## Repository
 
