@@ -147,7 +147,7 @@ history; SEL mounts it as the submodule `tools/pinmux`. It still needs a SEL
 tree: the planner evaluates clock plans with SEL's
 `modules/HAL/tools/gen_clocks.py` (a package carries a copy), the tests read
 SEL's board sheets and run its `gen_bsp.py`, and the packaging shares SEL's
-`tools/packaging/lib.sh` and the manual builder of gdb-web. The tree is
+`tools/packaging/lib.sh` (the manual's HTML is built by its own `doc/build-html.py`). The tree is
 `$SEL_ROOT`, else the superproject when SELect is its `tools/pinmux`, else a
 sibling clone `../SafeEmbeddedLibrary`, so a clone of its own next to SEL runs
 `make`, `make test` and `make packages` as is. Packages land in SEL's
@@ -160,7 +160,9 @@ and hash.
 The packages are on the [latest release](https://github.com/ArkadiuszRaj/SELect-release/releases/latest)
 (the SHA-256 of every file in its notes): `sel-pinmux_<version>_amd64.deb`,
 `sel-pinmux-<version>-x86_64.AppImage`, `sel-pinmux-<version>-win64-setup.exe` and
-`sel-pinmux-<version>-win64.zip`; Start View installs and starts it too. SELect looks for a newer
+`sel-pinmux-<version>-win64.zip`; Start View installs and starts it too. The manual as PDF:
+[SELect-manual.pdf](https://github.com/ArkadiuszRaj/SELect-release/releases/latest/download/SELect-manual.pdf),
+[SELect-podrecznik.pdf](https://github.com/ArkadiuszRaj/SELect-release/releases/latest/download/SELect-podrecznik.pdf). SELect looks for a newer
 release by itself and offers it at the bottom right (and in **Help › About**): **Upgrade**
 fetches it, checks it against the SHA-256 of the release and installs it the way it was
 installed (View-Shell's `upgrade/`). A release: `tools/mk_release.sh v0.3.0` (View-Shell's;
